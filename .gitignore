@@ -55,3 +55,11 @@ ehthumbs.db
 !src/software-engineers-using-coding-agents/vegan-bars/.claude
 !src/software-factory-claude-code/.claude
 !src/software-factory-claude-code-v2/.claude
+
+# Software factory: the root skill and agents are committed, runtime state is not
+!/.claude/
+/.claude/*
+!/.claude/agents/
+!/.claude/skills/
+/factory/jobs/
+/.worktrees/

@@ -40,3 +40,23 @@
 - Re-read `README.md` after editing and make sure every row links to the correct `src/<folder>`.
 - Confirm every README video row corresponds to a real local content entry in `/Users/alex/pro/zazencodes-content/videos`.
 - If a folder has no published local content yet, leave it out of the README.
+
+## Setup and Validation
+
+- A fresh checkout needs no root install. Each `src/<folder>` is self-contained: install its dependencies and copy its env files only when working inside it, as that folder's `README.md` says (`npm ci`, `pnpm install` or `uv sync`). Never commit `.env` files or credentials.
+- There is no root dev server. A demo with a web UI is started from its own folder as its README describes; pass the port the job gives you (e.g. `npm run dev -- --port <port>`).
+- Validation: `bash factory/checks.sh` from the repo root. It checks that every JSON and Python file parses and that every relative link and image in `README.md` exists. When a change touches one project that has its own tests or build, also run them from that folder.
+
+## Software factory
+
+`/factory run` builds every open GitHub issue labeled `factory` through
+intake → spec → build → gate → review → approve, one PR per issue. State is in
+`factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:
+`factory/checks.sh`. Dashboard: `cd factory && python3 -m http.server`, then
+open http://localhost:8000/dashboard.html.
+
+Each job works in its own git worktree, a full checkout of the repo at
+`.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
+read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
+
+`src/software-factory-claude-code-v2` is the reference copy this factory was installed from; the installed factory is `.claude/` plus `factory/` at the repo root.
